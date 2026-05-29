@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks - Ultimate Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" role="main">
+        
+        <div class="app-header">
+            <h1>My Tasks <span id="remaining-badge" class="badge" aria-live="polite">0</span></h1>
+            <div class="header-utils">
+                <button id="theme-toggle-btn" class="util-btn" title="테마 변경 (Alt + D)" aria-label="다크 모드 토글">🌙 다크 모드</button>
+            </div>
+        </div>
+
+        <div id="motivation-box" class="motivation-section" aria-live="polite">
+            <p id="quote-text" class="quote-text">"할 일을 추가하고 멋진 하루를 시작하세요!"</p>
+            <p id="cheer-text" class="cheer-text"></p>
+        </div>
+        
+        <div class="dashboard-section" aria-label="진행 상태 대시보드">
+            <div class="stats-top">
+                <div class="stat-box">
+                    <span class="stat-label">오늘 추가된 할 일</span>
+                    <span id="today-count" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">전체 달성도</span>
+                    <span id="total-progress-text" class="stat-value">0/0 완료 (0%)</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrapper">
+                <div id="main-progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div class="mini-stats-container">
+                <div class="mini-stat">
+                    <span class="mini-label">업무</span>
+                    <span id="work-mini-text" class="mini-value">0/0</span>
+                    <div class="mini-bar-bg"><div id="work-mini-bar" class="mini-bar tag-work"></div></div>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">개인</span>
+                    <span id="personal-mini-text" class="mini-value">0/0</span>
+                    <div class="mini-bar-bg"><div id="personal-mini-bar" class="mini-bar tag-personal"></div></div>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">공부</span>
+                    <span id="study-mini-text" class="mini-value">0/0</span>
+                    <div class="mini-bar-bg"><div id="study-mini-bar" class="mini-bar tag-study"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toolbar-section">
+            <div class="search-sort-row">
+                <input type="text" id="search-input" placeholder="🔍 할 일 검색... (실시간 필터링)" autocomplete="off" aria-label="할 일 검색">
+                <select id="sort-select" aria-label="할 일 정렬 기준">
+                    <option value="custom">수동 정렬 (드래그 가능)</option>
+                    <option value="dateDesc">최신순</option>
+                    <option value="dateAsc">과거순</option>
+                    <option value="category">카테고리순</option>
+                    <option value="status">완료 상태순</option>
+                </select>
+            </div>
+            
+            <div class="data-management-row">
+                <button id="export-btn" class="util-btn text-btn">💾 데이터 내보내기</button>
+                <label for="import-file" class="util-btn text-btn file-label">📁 데이터 가져오기</label>
+                <input type="file" id="import-file" accept=".json" style="display: none;" aria-label="JSON 파일 업로드로 데이터 가져오기">
+                <button id="clear-completed-btn" class="clear-btn">완료 삭제</button>
+            </div>
+        </div>
+        
+        <div class="filter-container" role="tablist" aria-label="카테고리 필터">
+            <button class="filter-btn" data-filter="all" role="tab">전체 (Alt+1)</button>
+            <button class="filter-btn" data-filter="work" role="tab">업무 (Alt+2)</button>
+            <button class="filter-btn" data-filter="personal" role="tab">개인 (Alt+3)</button>
+            <button class="filter-btn" data-filter="study" role="tab">공부 (Alt+4)</button>
+        </div>
+
+        <div class="input-section">
+            <select id="category-select" aria-label="새 할 일 카테고리 선택">
+                <option value="personal">개인</option>
+                <option value="work">업무</option>
+                <option value="study">공부</option>
+            </select>
+            <input type="text" id="todo-input" placeholder="새로운 할 일 입력... (단축키: Alt + N)" autocomplete="off" aria-label="새로운 할 일 입력">
+            <button id="add-btn" aria-label="할 일 추가">추가</button>
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite" aria-label="할 일 목록 리스트"></ul>
+    </div>
+
+    <div id="undo-toast" class="toast-container" role="alert" aria-live="assertive" aria-hidden="true">
+        <span id="toast-msg">항목이 삭제되었습니다.</span>
+        <button id="undo-btn" class="undo-action-btn">되돌리기 (Undo)</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
